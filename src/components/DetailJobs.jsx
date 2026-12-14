@@ -23,7 +23,10 @@ const DetailJobs = ()=>{
                 loadJobs()
     },[])
     return <>
-        <RowCard jobs={jobs}/>
+       <h2>
+                    {`offerte di ${jobs[0]?.company_name}`}
+                </h2>
+        <RowCard  jobs={jobs}/>
     </>
 }
 

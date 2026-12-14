@@ -1,9 +1,10 @@
 import { Container } from "react-bootstrap"
 import { Outlet } from "react-router"
+import NavigationBar from "./NavigationBar"
 
 const Layout = ()=>{
     return <>
-        <h1>nav</h1>
+        <NavigationBar />
         <Container>
              <Outlet/>
         </Container>
