@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import RowCard from "../components/RowCard"
 import { Button, Col, FormControl, Row } from "react-bootstrap"
 import { BASEURL } from "../config"
+import Counter from "../components/Counter"
 
 const Home = () => {
     const [researchParams, setResearchParams] = useState(null)
@@ -25,6 +26,7 @@ const Home = () => {
 
     return <>
         <h2>Cerca un lavoro da remoto</h2>
+        <Counter/>
         <Row className="justify-content-center">
             <FormControl placeholder="Cerca un'azienda" onChange={(e) => setResearchParams(e.target.value)} />
             <Button className="my-3" onClick={loadJobs}>

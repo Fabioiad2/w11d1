@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Layout from './components/Layout'
 import DetailJobs from './components/DetailJobs'
 import Preferiti from './pages/Preferiti'
+import Prodotti from './pages/Prodotti'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
            <Route index path="/" element={<Home />} />
            <Route index path="/companyname/:nameid" element={<DetailJobs />} />
            <Route path="/preferiti" element={<Preferiti />} />
+           <Route path="/prodotti" element={<Prodotti />} />
         </Route>
     </Routes>
     </>
