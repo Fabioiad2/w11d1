@@ -1,1 +1,1 @@
-export const BASEURL = 'https://strive-benchmark.herokuapp.com/api/jobs'
+export const BASEURL = 'https://strive-benchmark.herokuapp.com/api/'

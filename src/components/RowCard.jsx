@@ -2,8 +2,8 @@ import { Button, Card, Col, Row } from "react-bootstrap"
 import { Link } from "react-router"
 import { CiStar } from "react-icons/ci";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleFavorite } from "../favorites/favoritesSlice";
 import { MdOutlineStar } from "react-icons/md";
+import { toggleFavorite } from "../redux/favoritesSlice";
 
 const RowCard = ({ jobs }) => {
     const dispatch = useDispatch();

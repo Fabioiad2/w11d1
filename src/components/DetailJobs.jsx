@@ -1,32 +1,19 @@
 import { useParams } from "react-router"
 import RowCard from "./RowCard"
-import { useEffect, useState } from "react"
-import { BASEURL } from "../config"
+import { useGetJobsByCompanyQuery } from "../redux/jobsapi"
 
-const DetailJobs = ()=>{
-    const {nameid} = useParams()
-    const [jobs, setJobs] = useState([])
-    useEffect(()=>{
-         const loadJobs = async()=>{
-                    try{
-                        const response = await fetch(`${BASEURL}?company_name=${nameid}`)
-                        if(!response.ok){
-                            throw new Error('Errore')
-                        }
-                        const data = await response.json()
-                        setJobs(data.data)
-                        console.log(data.data)
-                    }catch(err){
-                        console.error(err)
-                    }
-                }
-                loadJobs()
-    },[])
+const DetailJobs = () => {
+    const params = useParams()
+    const nameid = params.nameid
+    const query = useGetJobsByCompanyQuery(nameid)
+    const jobs = query.currentData ?? []
+
     return <>
-       <h2>
-                    {`offerte di ${jobs[0]?.company_name}`}
-                </h2>
-        <RowCard  jobs={jobs}/>
+        <h2>Offerte di {jobs[0]?.company_name ?? nameid}</h2>
+        {query.isFetching && <p>Caricamento delle offerte…</p>}
+        {query.isError && <p>Impossibile caricare le offerte.</p>}
+        {query.isSuccess && !query.isFetching && jobs.length === 0 && <p>Nessuna offerta trovata.</p>}
+        <RowCard jobs={jobs} />
     </>
 }
 

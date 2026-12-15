@@ -5,7 +5,7 @@ import { Provider } from 'react-redux';
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { store } from './app/store.js';
+import { store } from './redux/store.js';
 
 
 createRoot(document.getElementById('root')).render(
